@@ -42,6 +42,9 @@ export class DeckGLMapViewState
 
   override set mapDesignType(value: DeckGLMapDesignType) {
     this._mapDesignType = value;
+    // Tells a view that only redraws on tracked changes (Vue) that the design
+    // changed. Optional call: a js-sdk-core without it (0.5.0) simply has no listener.
+    this.notifyMapDesignTypeChanged?.();
   }
 
   /** 接続時にカメラを動かさない。初期位置は `Deck` の生成時に渡してある。 */
